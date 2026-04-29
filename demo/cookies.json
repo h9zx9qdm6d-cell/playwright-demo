@@ -1,0 +1,92 @@
+[
+  {
+    "name": "BIDUPSID",
+    "value": "471B7C82431CA2734DD880C2793B4739",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1812007300.285687,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "PSTM",
+    "value": "1777447300",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1812007300.288628,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "H_PS_PSSID",
+    "value": "63140_65590_67861_68165_68296_68420_68447_68543_68696_68690_68862_69005_69013_69031_69164_69179_69199_69242_69226_69240_69232_69235_69296_69311_69250_69252_69255_69256_69259_69336_68907_69085_69399_69401_69402_69397_69419_69417_69413_69428_69431_69439_69451_69343_69339_69346_69344_69349_69350_69340_69496_69506_69554_69593_69583_69645_69668_69662_69659",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1808983300.288697,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BD_HOME",
+    "value": "1",
+    "domain": "www.baidu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BAIDUID",
+    "value": "471B7C82431CA2734DD880C2793B4739:FG=1",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1808983300.289152,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BAIDUID_BFESS",
+    "value": "471B7C82431CA2734DD880C2793B4739:FG=1",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1808983301.68641,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "BD_UPN",
+    "value": "123253",
+    "domain": "www.baidu.com",
+    "path": "/",
+    "expires": 1778311301,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BA_HECTOR",
+    "value": "ad8000a00kag0lal0524a105802ga01kv3cc526",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1777533701,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "ZFY",
+    "value": "Qs814UacoHdyZ6opfPbcGrR2uZicYMhx:By0u3VFAifg:C",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1808983301.360381,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  }
+]
