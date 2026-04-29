@@ -1,0 +1,42 @@
+<!-- e2e/mock-pages/contract-create.html -->
+<!DOCTYPE html>
+<html>
+<head><title>创建抵债协议</title></head>
+<body>
+  <h1>创建抵债协议</h1>
+  <form id="contractForm">
+    <label>合同编号：</label><input id="contractNo" /><br/>
+    <label>债务人名称：</label><input id="debtorName" /><br/>
+    <label>资产名称：</label><input id="assetName" /><br/>
+    <label>评估金额：</label><input id="amount" type="number" /><br/>
+    <button type="submit">提交</button>
+  </form>
+  <div id="toast" style="display:none; color:green">创建成功</div>
+  <div id="error" style="display:none; color:red"></div>
+
+  <script>
+    document.getElementById('contractForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const data = {
+        contractNo: document.getElementById('contractNo').value,
+        debtorName: document.getElementById('debtorName').value,
+        assetName: document.getElementById('assetName').value,
+        amount: parseInt(document.getElementById('amount').value)
+      };
+      const res = await fetch('/api/asset/contract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (result.code === 0) {
+        document.getElementById('toast').style.display = 'block';
+        setTimeout(() => document.getElementById('toast').style.display = 'none', 3000);
+      } else {
+        document.getElementById('error').innerText = result.message;
+        document.getElementById('error').style.display = 'block';
+      }
+    };
+  </script>
+</body>
+</html>

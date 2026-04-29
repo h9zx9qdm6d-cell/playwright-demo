@@ -1,0 +1,40 @@
+<!-- e2e/mock-pages/disposal-list.html -->
+<!DOCTYPE html>
+<html>
+<head><title>待处置列表</title></head>
+<body>
+  <h1>待处置资产</h1>
+  <div id="assetList"></div>
+
+  <script>
+    async function loadAssets() {
+      const res = await fetch('/api/asset/assets?status=IN_STORAGE');
+      const data = await res.json();
+      const container = document.getElementById('assetList');
+      container.innerHTML = data.data.map(a => `
+        <div>
+          <span>${a.contractNo} - ${a.assetName} - 评估价: ${a.amount}</span>
+          <input id="amount_${a.contractNo}" placeholder="处置金额" />
+          <button onclick="disposal('${a.contractNo}')">处置回款</button>
+        </div>
+      `).join('');
+    }
+
+    async function disposal(contractNo) {
+      const disposalAmount = document.getElementById(`amount_${contractNo}`).value;
+      const res = await fetch('/api/asset/disposal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contractNo, disposalAmount: parseInt(disposalAmount) })
+      });
+      const result = await res.json();
+      if (result.code === 0) {
+        alert('处置完成');
+        loadAssets();
+      }
+    }
+
+    loadAssets();
+  </script>
+</body>
+</html>

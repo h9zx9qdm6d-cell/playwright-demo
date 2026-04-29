@@ -1,0 +1,38 @@
+<!-- e2e/mock-pages/storage-list.html -->
+<!DOCTYPE html>
+<html>
+<head><title>待入库列表</title></head>
+<body>
+  <h1>待入库资产</h1>
+  <div id="assetList"></div>
+
+  <script>
+    async function loadAssets() {
+      const res = await fetch('/api/asset/assets?status=APPROVED');
+      const data = await res.json();
+      const container = document.getElementById('assetList');
+      container.innerHTML = data.data.map(a => `
+        <div>
+          <span>${a.contractNo} - ${a.assetName}</span>
+          <button onclick="storage('${a.contractNo}')">入库</button>
+        </div>
+      `).join('');
+    }
+
+    async function storage(contractNo) {
+      const res = await fetch('/api/asset/storage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contractNo })
+      });
+      const result = await res.json();
+      if (result.code === 0) {
+        alert('入库成功');
+        loadAssets();
+      }
+    }
+
+    loadAssets();
+  </script>
+</body>
+</html>

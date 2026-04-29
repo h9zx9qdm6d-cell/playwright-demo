@@ -1,0 +1,38 @@
+<!-- e2e/mock-pages/approval-list.html -->
+<!DOCTYPE html>
+<html>
+<head><title>待审批列表</title></head>
+<body>
+  <h1>待审批协议</h1>
+  <div id="contractList"></div>
+
+  <script>
+    async function loadContracts() {
+      const res = await fetch('/api/asset/contracts?status=PENDING_APPROVAL');
+      const data = await res.json();
+      const container = document.getElementById('contractList');
+      container.innerHTML = data.data.map(c => `
+        <div>
+          <span>${c.contractNo} - ${c.debtorName}</span>
+          <button onclick="approve('${c.contractNo}')">通过</button>
+        </div>
+      `).join('');
+    }
+
+    async function approve(contractNo) {
+      const res = await fetch('/api/asset/approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contractNo })
+      });
+      const result = await res.json();
+      if (result.code === 0) {
+        alert('审批通过');
+        loadContracts();
+      }
+    }
+
+    loadContracts();
+  </script>
+</body>
+</html>

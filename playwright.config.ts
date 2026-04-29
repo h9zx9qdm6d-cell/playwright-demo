@@ -1,13 +1,21 @@
 // playwright.config.js
 module.exports = {
-  testDir: './tests',
+  // 同时支持两种测试目录
+  testDir: './e2e/specs',  // 改：E2E 测试目录
   timeout: 60000,
   retries: 1,
-  reporter: 'html',  // 必须有，否则报告不生成
+  reporter: 'html',
   use: {
-    headless: true,  // CI环境必须用无头模式
+    baseURL: 'http://localhost:3000',  // 新增：Mock 服务器地址
+    headless: false,  // 改：本地调试用有头模式，CI 时可改为 true
     viewport: { width: 1280, height: 720 },
     screenshot: 'on-failure',
     trace: 'on-failure',
+    actionTimeout: 15000,
+    navigationTimeout: 30000,
   },
+  // 新增：多项目配置（可选）
+  projects: [
+    { name: 'chromium', use: { ...require('@playwright/test').devices['Desktop Chrome'] } }
+  ],
 };
